@@ -15,9 +15,10 @@ const PORT = parseInt(process.env.PORT, 10) || 3000;
 const GROQ_API_KEY      = process.env.GROQ_API_KEY      || "";
 const OPENAI_API_KEY    = process.env.OPENAI_API_KEY    || "";
 const OPENMODEL_API_KEY = process.env.OPENMODEL_API_KEY || "";
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
 
-if (!GROQ_API_KEY && !OPENAI_API_KEY && !OPENMODEL_API_KEY) {
-  console.error("FATAL: At least one API key required (GROQ_API_KEY, OPENAI_API_KEY, or OPENMODEL_API_KEY).");
+if (!GROQ_API_KEY && !OPENAI_API_KEY && !OPENMODEL_API_KEY && !OPENROUTER_API_KEY) {
+  console.error("FATAL: At least one API key required (GROQ_API_KEY, OPENAI_API_KEY, OPENMODEL_API_KEY, or OPENROUTER_API_KEY).");
   process.exit(1);
 }
 
@@ -51,12 +52,23 @@ const PROVIDERS = {
     // Uses Anthropic Messages protocol (NOT OpenAI chat completions)
     base: "https://api.openmodel.ai/v1/messages",
     models: {
-      quick: "deepseek-v4-flash",
-      deep:  "deepseek-v4-flash",
+      quick: process.env.DEEPSEEK_MODEL_QUICK || "deepseek-v4.1-flash",
+      deep:  process.env.DEEPSEEK_MODEL_DEEP  || "deepseek-v4.1-flash",
     },
     available: () => !!OPENMODEL_API_KEY,
     free: true,
     protocol: "anthropic",  // signals Anthropic Messages format
+  },
+  openrouter: {
+    name: "OpenRouter",
+    key: () => OPENROUTER_API_KEY,
+    base: "https://openrouter.ai/api/v1/chat/completions",
+    models: {
+      quick: process.env.OPENROUTER_MODEL_QUICK || "openrouter/free",
+      deep:  process.env.OPENROUTER_MODEL_DEEP  || "openrouter/free",
+    },
+    available: () => !!OPENROUTER_API_KEY,
+    free: true,
   },
   groq: {
     name: "Groq",
@@ -70,7 +82,7 @@ const PROVIDERS = {
   },
 };
 
-const PROVIDER_ORDER = ["deepseek", "groq"];
+const PROVIDER_ORDER = ["deepseek", "openrouter", "groq"];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Syllabus modes — CDACC D.Pharm · RVTTI Eldoret

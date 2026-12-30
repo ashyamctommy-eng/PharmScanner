@@ -151,6 +151,11 @@ body {
   color: #0369a1;
 }
 
+.provider-pill[data-active="true"][data-provider="openrouter"] {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
 .provider-pill[data-active="true"][data-provider="groq"] {
   background: #f3e5f5;
   color: #4a148c;

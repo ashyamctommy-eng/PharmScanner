@@ -480,7 +480,7 @@ function renderMetaPills({ provider, model, fromCache }) {
     pills.push(`<span class="meta-pill cached">⚡ Local cache</span>`);
   } else {
     const provClass = provider || "deepseek";
-    const provLabel = { deepseek: "DeepSeek", groq: "Groq", openai: "OpenAI" }[provClass] || provClass;
+    const provLabel = { deepseek: "DeepSeek", openrouter: "OpenRouter", groq: "Groq", openai: "OpenAI" }[provClass] || provClass;
     pills.push(`<span class="meta-pill ${provClass}">${provLabel}</span>`);
     if (model) pills.push(`<span class="meta-pill">${model}</span>`);
   }
